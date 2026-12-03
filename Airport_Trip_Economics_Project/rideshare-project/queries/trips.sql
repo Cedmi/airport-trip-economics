@@ -1,0 +1,1 @@
+SELECT t.trip_id,t.status,t.total_fare,t.distance_km,p.zone_type AS pickup,d.zone_type AS dropoff,CAST(strftime('%H',t.requested_at) AS INTEGER) AS hour FROM trips t JOIN locations p ON t.pickup_location_id=p.location_id JOIN locations d ON t.dropoff_location_id=d.location_id;
